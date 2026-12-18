@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HadithPlay // Akademi Ulum Hadith &amp; 7 Hadis 40 Imam Nawawi</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Orbitron (Arcade Display), Space Grotesk (Tech Headings), Plus Jakarta Sans (Body), Noto Naskh Arabic & Amiri (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@500;600;700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arcade: ['"Orbitron"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Noto Naskh Arabic"', '"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        cosmic: {
+                            950: '#060913',
+                            900: '#0c1224',
+                            850: '#111a33',
+                            800: '#182445',
+                        },
+                        neon: {
+                            cyan: '#00f5d4',
+                            violet: '#9b5de5',
+                            pink: '#f15bb5',
+                            gold: '#fee440',
+                            emerald: '#00bbf9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            font-size: 17px;
+        }
+        @media (min-width: 768px) {
+            html {
+                font-size: 18px;
+            }
+        }
+
+        body {
+            background-color: #060913;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Retro Cyber Grid Background */
+        .cyber-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(0, 245, 212, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(155, 93, 229, 0.06) 1px, transparent 1px);
+            background-size: 38px 38px;
+        }
+
+        /* Neon Glow Utilities */
+        .glow-cyan { box-shadow: 0 0 18px rgba(0, 245, 212, 0.28); }
+        .glow-violet { box-shadow: 0 0 18px rgba(155, 93, 229, 0.32); }
+        .glow-gold { box-shadow: 0 0 18px rgba(254, 228, 64, 0.28); }
+        
+        .cyber-card {
+            background: rgba(12, 18, 36, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(155, 93, 229, 0.32);
+            transition: all 0.25s ease;
+        }
+        .cyber-card:hover {
+            border-color: rgba(0, 245, 212, 0.65);
+            box-shadow: 0 8px 28px rgba(0, 245, 212, 0.12);
+        }
+
+        .cyber-card-cyan {
+            background: rgba(12, 18, 36, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 245, 212, 0.45);
+        }
+
+        .arabic-text {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            direction: rtl;
+            unicode-bidi: isolate;
+            text-align: right;
+            line-height: 2.65 !important;
+            letter-spacing: 0 !important;
+            word-spacing: 0.12em;
+            padding-top: 0.45rem;
+            padding-bottom: 0.45rem;
+            font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+        .arabic-matan-frame {
+            background: linear-gradient(135deg, rgba(155, 93, 229, 0.08), rgba(0, 245, 212, 0.06));
+            border-right: 4px solid #00f5d4;
+            border-radius: 1rem;
+            padding: 1.15rem 1.35rem;
+        }
+        html.day-mode .arabic-matan-frame {
+            background: #f8fafc !important;
+            border-right: 4px solid #0284c7 !important;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        /* ==================== DAY MODE OVERRIDES ==================== */
+        html.day-mode body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        html.day-mode .cyber-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(14, 116, 144, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(109, 40, 217, 0.07) 1px, transparent 1px);
+        }
+        html.day-mode header {
+            background-color: rgba(255, 255, 255, 0.94) !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.day-mode footer {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.day-mode .cyber-card,
+        html.day-mode .cyber-card-cyan {
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+        }
+        html.day-mode .cyber-card:hover {
+            border-color: #0284c7 !important;
+        }
+        html.day-mode .bg-cosmic-950,
+        html.day-mode .bg-cosmic-950\/95,
+        html.day-mode .bg-cosmic-950\/90,
+        html.day-mode .bg-cosmic-950\/80,
+        html.day-mode .bg-cosmic-950\/70,
+        html.day-mode .bg-cosmic-900,
+        html.day-mode .bg-cosmic-900\/80,
+        html.day-mode .bg-cosmic-800 {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.day-mode .text-white {
+            color: #0f172a !important;
+        }
+        html.day-mode .text-slate-200,
+        html.day-mode .text-slate-300 {
+            color: #1e293b !important;
+        }
+        html.day-mode .text-slate-400,
+        html.day-mode .text-slate-500 {
+            color: #475569 !important;
+        }
+        html.day-mode .text-neon-cyan {
+            color: #0369a1 !important;
+        }
+        html.day-mode .text-neon-violet {
+            color: #6d28d9 !important;
+        }
+        html.day-mode .text-neon-gold {
+            color: #b45309 !important;
+        }
+        html.day-mode .text-neon-emerald {
+            color: #047857 !important;
+        }
+        html.day-mode .bg-neon-cyan,
+        html.day-mode .bg-neon-cyan .text-cosmic-950,
+        html.day-mode .bg-neon-gold .text-cosmic-950 {
+            color: #060913 !important;
+        }
+        html.day-mode .bg-neon-violet .text-white {
+            color: #ffffff !important;
+        }
+        html.day-mode .border-slate-800,
+        html.day-mode .border-slate-700 {
+            border-color: #cbd5e1 !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #060913; }
+        ::-webkit-scrollbar-thumb { background: #263561; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f5d4; }
+        html.day-mode ::-webkit-scrollbar-track { background: #e2e8f0; }
+        html.day-mode ::-webkit-scrollbar-thumb { background: #94a3b8; }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.65; }
+        }
+        .animate-pulse-slow { animation: pulseGlow 3s infinite; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-panel { animation: slideIn 0.28s ease-out; }
+    </style>
+</head>
+<body class="font-sans cyber-grid-bg min-h-screen flex flex-col selection:bg-neon-cyan selection:text-cosmic-950">
+
+    <!-- ==================== TOP ARCADE HUD BAR ==================== -->
+    <header class="sticky top-0 z-50 bg-cosmic-950/95 backdrop-blur-md border-b border-neon-cyan/30">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Brand & Console Title -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchConsoleTab('lobi')">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-neon-cyan via-neon-emerald to-neon-violet p-[2px] glow-cyan shrink-0">
+                    <div class="w-full h-full bg-cosmic-950 rounded-[10px] flex items-center justify-center text-neon-cyan">
+                        <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-arcade text-lg sm:text-xl font-black tracking-wider text-white">HADITH<span class="text-neon-cyan">PLAY</span></span>
+                        <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-arcade font-bold rounded bg-neon-violet/25 text-neon-violet border border-neon-violet/50">EDTECH</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Akademi Ulum Hadith &amp; 7 Hadis 40 Imam Nawawi</p>
+                </div>
+            </div>
+
+            <!-- Live Player HUD Stats -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <!-- Rank & XP Bar -->
+                <div class="bg-cosmic-900 border border-slate-800 rounded-xl px-3 py-1.5 flex items-center gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 text-xs">
+                            <span id="hud-rank" class="font-arcade font-bold text-neon-gold uppercase">NOVICE</span>
+                            <span id="hud-xp-text" class="font-mono text-neon-cyan font-bold">0 XP</span>
+                        </div>
+                        <div class="w-24 sm:w-32 h-1.5 bg-cosmic-950 rounded-full overflow-hidden mt-1 border border-slate-800">
+                            <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-neon-cyan to-neon-violet transition-all duration-500" style="width: 5%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Streak Counter -->
+                <div class="bg-cosmic-900 border border-slate-800 rounded-xl px-3 py-1.5 flex items-center gap-1.5" title="Kombo Jawapan Betul">
+                    <i data-lucide="flame" class="w-4 h-4 text-orange-400 fill-orange-400"></i>
+                    <span id="hud-streak" class="font-arcade text-xs sm:text-sm font-bold text-white">0x</span>
+                </div>
+
+                <!-- Missions Completed -->
+                <div class="hidden md:flex bg-cosmic-900 border border-slate-800 rounded-xl px-3 py-1.5 items-center gap-1.5" title="Misi Hadis Selesai">
+                    <i data-lucide="trophy" class="w-4 h-4 text-neon-gold"></i>
+                    <span id="hud-completed" class="font-arcade text-xs sm:text-sm font-bold text-neon-emerald">0/7</span>
+                </div>
+
+                <!-- Day / Night Mode Toggle Button -->
+                <button id="theme-toggle-btn" onclick="toggleDayNightMode()" class="px-3 py-2 rounded-xl bg-cosmic-900 hover:bg-neon-cyan/20 border border-neon-cyan/40 text-neon-cyan font-arcade text-[11px] font-bold flex items-center gap-1.5 transition-colors" title="Tukar Mod Siang / Malam">
+                    <i id="theme-toggle-icon" data-lucide="sun" class="w-4 h-4"></i>
+                    <span id="theme-toggle-label">DAY</span>
+                </button>
+
+                <!-- Booth Demo Reset Button -->
+                <button onclick="openResetModal()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-400 font-arcade text-[11px] font-bold flex items-center gap-1.5 transition-colors" title="Set Semula Skor untuk Pengunjung Baharu">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">RESET</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4-TAB ARCADE NAVIGATION BAR -->
+        <nav class="bg-cosmic-900/80 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-1.5 overflow-x-auto py-2 no-scrollbar">
+                <button onclick="switchConsoleTab('lobi')" id="nav-lobi" class="console-tab-btn px-4 py-2 rounded-xl font-arcade text-xs font-bold tracking-wide flex items-center gap-2 shrink-0 bg-neon-cyan text-cosmic-950 glow-cyan transition-all">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    <span>1. LOBI UTAMA</span>
+                </button>
+                <button onclick="switchConsoleTab('akademi')" id="nav-akademi" class="console-tab-btn px-4 py-2 rounded-xl font-arcade text-xs font-bold tracking-wide flex items-center gap-2 shrink-0 text-slate-300 hover:text-white hover:bg-cosmic-800 transition-all">
+                    <i data-lucide="cpu" class="w-4 h-4 text-neon-violet"></i>
+                    <span>2. AKADEMI ULUM HADITH</span>
+                </button>
+                <button onclick="switchConsoleTab('arkib')" id="nav-arkib" class="console-tab-btn px-4 py-2 rounded-xl font-arcade text-xs font-bold tracking-wide flex items-center gap-2 shrink-0 text-slate-300 hover:text-white hover:bg-cosmic-800 transition-all">
+                    <i data-lucide="book-open" class="w-4 h-4 text-neon-emerald"></i>
+                    <span>3. ARKIB HADIS 40</span>
+                </button>
+                <button onclick="switchConsoleTab('arena')" id="nav-arena" class="console-tab-btn px-4 py-2 rounded-xl font-arcade text-xs font-bold tracking-wide flex items-center gap-2 shrink-0 text-slate-300 hover:text-white hover:bg-cosmic-800 transition-all">
+                    <i data-lucide="swords" class="w-4 h-4 text-neon-gold"></i>
+                    <span>4. ARENA MINI-GAMES &amp; ZEP QUIZ</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONSOLE VIEWPORT ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+        <!-- ============================================================ -->
+        <!-- TAB 1: LOBI UTAMA (DASHBOARD & STUDENT ONBOARDING)           -->
+        <!-- ============================================================ -->
+        <section id="tab-lobi" class="tab-panel space-y-8">
+            
+            <!-- Hero Cyber Banner -->
+            <div class="relative rounded-3xl overflow-hidden border border-neon-cyan/40 bg-gradient-to-br from-cosmic-900 via-cosmic-950 to-[#160e2e] p-6 sm:p-10 glow-cyan">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-neon-violet/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-neon-cyan/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-cyan/15 border border-neon-cyan/40 text-neon-cyan font-arcade text-[11px] font-bold tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-neon-cyan animate-ping"></span>
+                            EDISI MAHASISWA UNIVERSITI // GAMIFIED HADITH LEARNING
+                        </div>
+                        <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+                            Kuasai <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-neon-emerald to-neon-violet">Ilmu Hadis &amp; 7 Hadis 40</span> Gaya Permainan Interaktif.
+                        </h1>
+                        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                            Direka khas untuk <strong>pelajar universiti (mahasiswa)</strong> — pelajari asas <em>Ulum Hadith</em>, fahami 7 Hadis 40 Imam Nawawi dengan rujukan sahih <strong>Sunnah.com</strong>, sertai dunia maya <strong>ZEP Quiz</strong>, dan uji kemahiran dalam <strong>Padanan Matan &amp; Misi Situasi Kampus</strong>!
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="switchConsoleTab('arena')" class="px-5 py-3 rounded-xl bg-neon-cyan hover:bg-teal-300 text-cosmic-950 font-arcade text-xs font-extrabold tracking-wide flex items-center gap-2 glow-cyan transition-all">
+                                <i data-lucide="play" class="w-4 h-4 fill-cosmic-950"></i>
+                                <span>MASUK ARENA MINI-GAMES</span>
+                            </button>
+                            <a href="https://quiz.zep.us/en/play/QPxAe7" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-neon-violet hover:bg-purple-500 text-white font-arcade text-xs font-extrabold tracking-wide flex items-center gap-2 glow-violet transition-all">
+                                <i data-lucide="globe" class="w-4 h-4"></i>
+                                <span>BUKA ZEP QUIZ 2D</span>
+                            </a>
+                            <button onclick="switchConsoleTab('akademi')" class="px-5 py-3 rounded-xl bg-cosmic-800 hover:bg-cosmic-850 border border-neon-violet/50 text-white font-arcade text-xs font-bold tracking-wide flex items-center gap-2 transition-all">
+                                <i data-lucide="book-marked" class="w-4 h-4 text-neon-violet"></i>
+                                <span>NOTA ULUM HADITH</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Status Card -->
+                    <div class="lg:col-span-4 bg-cosmic-950/90 border border-neon-violet/40 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <span class="font-arcade text-xs font-bold text-neon-violet">PROFIL PEMAIN</span>
+                            <span id="lobi-rank-badge" class="px-2.5 py-0.5 rounded bg-neon-gold/20 text-neon-gold font-arcade text-[11px] font-bold">NOVICE</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-cosmic-900 rounded-xl p-2.5 border border-slate-800">
+                                <p id="lobi-xp" class="font-arcade text-lg font-extrabold text-neon-cyan">0</p>
+                                <p class="text-[11px] text-slate-400 uppercase mt-0.5">Jumlah XP</p>
+                            </div>
+                            <div class="bg-cosmic-900 rounded-xl p-2.5 border border-slate-800">
+                                <p id="lobi-missions" class="font-arcade text-lg font-extrabold text-neon-emerald">0/7</p>
+                                <p class="text-[11px] text-slate-400 uppercase mt-0.5">Misi Tamat</p>
+                            </div>
+                            <div class="bg-cosmic-900 rounded-xl p-2.5 border border-slate-800">
+                                <p id="lobi-badges" class="font-arcade text-lg font-extrabold text-neon-gold">0/8</p>
+                                <p class="text-[11px] text-slate-400 uppercase mt-0.5">Lencana</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-neon-emerald/10 border border-neon-emerald/30 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-extrabold text-neon-emerald">ZEP Quiz World + Arena Mini-Games</p>
+                                <p class="text-[11px] text-slate-300">Dunia Maya 2D, Padanan Matan &amp; Misi Situasi!</p>
+                            </div>
+                            <button onclick="switchConsoleTab('arena')" class="px-3.5 py-2 rounded-xl bg-neon-gold text-cosmic-950 font-extrabold text-xs shrink-0 hover:bg-amber-300 transition-colors flex items-center gap-1">
+                                <span>Buka Arena</span> <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Step Guided Roadmap for University Students -->
+            <div class="space-y-3">
+                <h2 class="font-arcade text-xs sm:text-sm font-bold tracking-wider text-neon-cyan uppercase flex items-center gap-2">
+                    <i data-lucide="compass" class="w-4 h-4"></i> PANDUAN 3 LANGKAH MUDAH UNTUK PELAJAR
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div onclick="switchConsoleTab('akademi')" class="cyber-card rounded-2xl p-5 cursor-pointer hover:border-neon-violet transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-neon-violet/20 border border-neon-violet/50 text-neon-violet font-arcade text-xs font-bold">LANGKAH 01</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white">Fahami Akademi Ulum Hadith</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">Kenali maksud Hadith, Sunnah, serta beza status <strong>Sahih, Hasan, Dhaif &amp; Maudhu'</strong> dalam masa 2 minit.</p>
+                    </div>
+
+                    <div onclick="switchConsoleTab('arkib')" class="cyber-card rounded-2xl p-5 cursor-pointer hover:border-neon-emerald transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-neon-emerald/20 border border-neon-emerald/50 text-neon-emerald font-arcade text-xs font-bold">LANGKAH 02</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white">Terokai Arkib 7 Hadis 40</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">Baca matan Arab, maksud, aplikasi kehidupan mahasiswa di kampus, dan semak rujukan terus di <strong>Sunnah.com</strong>.</p>
+                    </div>
+
+                    <div onclick="switchConsoleTab('arena')" class="cyber-card rounded-2xl p-5 cursor-pointer hover:border-neon-gold transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-neon-gold/20 border border-neon-gold/50 text-neon-gold font-arcade text-xs font-bold">LANGKAH 03</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white">Tawan ZEP Quiz &amp; Arena</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">Sertai dunia maya <strong>ZEP Quiz</strong>, main <strong>Padanan Matan &amp; Makna</strong>, dan <strong>Misi Situasi Kampus</strong> untuk buka 8 lencana!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 Mission Cards Overview -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-arcade text-xs sm:text-sm font-bold tracking-wider text-neon-gold uppercase flex items-center gap-2">
+                        <i data-lucide="layers" class="w-4 h-4"></i> 7 MODUL MISI HADIS 40 IMAM NAWAWI
+                    </h2>
+                    <span class="text-xs text-slate-400">Klik mana-mana kad untuk baca &amp; sahkan di Sunnah.com</span>
+                </div>
+                <div id="lobi-missions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 2: AKADEMI ULUM HADITH (CONCISE & INTERACTIVE)           -->
+        <!-- ============================================================ -->
+        <section id="tab-akademi" class="tab-panel hidden space-y-8">
+            <div class="cyber-card-cyan rounded-3xl p-6 sm:p-8">
+                <span class="font-arcade text-xs font-bold text-neon-cyan uppercase tracking-wider">MODUL ASAS // ILMU MUSTALAH AL-HADITH</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Akademi Ulum Hadith Ringkas</h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+                    Sebelum mempelajari teks hadis, mahasiswa perlu memahami bagaimana para ulama menyaring dan menjaga kesahihan sabda Rasulullah ﷺ supaya kita tidak terpedaya dengan hadis palsu di media sosial.
+                </p>
+            </div>
+
+            <!-- 1. Empat Istilah Asas -->
+            <div class="space-y-3">
+                <h3 class="font-arcade text-xs sm:text-sm font-bold text-neon-violet uppercase">01 // EMPAT ISTILAH ASAS</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="cyber-card rounded-2xl p-5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-lg font-extrabold text-neon-cyan">Hadith (الحديث)</span>
+                            <span class="text-xs font-arcade text-slate-400">01</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Apa sahaja yang disandarkan kepada Nabi Muhammad ﷺ sama ada <strong>perkataan, perbuatan, pengakuan (taqrir), atau sifat</strong> baginda.</p>
+                    </div>
+                    <div class="cyber-card rounded-2xl p-5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-lg font-extrabold text-neon-emerald">Sunnah (السنة)</span>
+                            <span class="text-xs font-arcade text-slate-400">02</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Jalan kehidupan, amalan berterusan, dan petunjuk Rasulullah ﷺ yang menjadi ikutan umat Islam dalam beragama.</p>
+                    </div>
+                    <div class="cyber-card rounded-2xl p-5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-lg font-extrabold text-neon-violet">Khabar (الخبر)</span>
+                            <span class="text-xs font-arcade text-slate-400">03</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Berita atau riwayat yang datang daripada Nabi ﷺ mahupun daripada para sahabat serta generasi terdahulu.</p>
+                    </div>
+                    <div class="cyber-card rounded-2xl p-5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-lg font-extrabold text-neon-gold">Athar (الأثر)</span>
+                            <span class="text-xs font-arcade text-slate-400">04</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Riwayat kata-kata, fatwa, atau amalan yang disandarkan khusus kepada <strong>para Sahabat r.a. atau Tabi'in</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Struktur Hadis (Sanad & Matan) + Sandaran -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="cyber-card rounded-2xl p-6 space-y-4">
+                    <h3 class="font-arcade text-xs sm:text-sm font-bold text-neon-cyan uppercase">02 // DUA KOMPONEN UTAMA HADIS</h3>
+                    <div class="p-4 rounded-xl bg-cosmic-950 border border-neon-cyan/30 space-y-1.5">
+                        <p class="font-display font-bold text-neon-cyan text-base">1. Sanad (السند) — Rantaian Perawi</p>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Susunan perawi yang menyampaikan sesuatu riwayat daripada guru ke guru sehingga sampai kepada Nabi Muhammad ﷺ. Ibarat "sijil pengesahan" sumber berita.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-cosmic-950 border border-neon-violet/30 space-y-1.5">
+                        <p class="font-display font-bold text-neon-violet text-base">2. Matan (المتن) — Isi Kandungan Teks</p>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Lafaz atau teks ucapan sabda Nabi ﷺ yang terletak selepas berakhirnya rantaian sanad (contohnya lafaz <em>"Innamal a'malu bin niyyat..."</em>).</p>
+                    </div>
+                </div>
+
+                <div class="cyber-card rounded-2xl p-6 space-y-4">
+                    <h3 class="font-arcade text-xs sm:text-sm font-bold text-neon-emerald uppercase">03 // PEMBAHAGIAN MENGIKUT SANDARAN</h3>
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-xl bg-cosmic-950 border border-slate-800 flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded bg-neon-emerald/20 text-neon-emerald font-arcade text-xs font-bold shrink-0">MARFU'</span>
+                            <p class="text-xs sm:text-sm text-slate-300">Disandarkan terus kepada <strong>Nabi Muhammad ﷺ</strong> (perkataan, perbuatan atau pengakuan baginda).</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-cosmic-950 border border-slate-800 flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan font-arcade text-xs font-bold shrink-0">MAUQUF</span>
+                            <p class="text-xs sm:text-sm text-slate-300">Disandarkan kepada <strong>Sahabat Nabi r.a.</strong> (seperti kata-kata Umar al-Khattab atau Ibn Abbas r.a.).</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-cosmic-950 border border-slate-800 flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded bg-neon-violet/20 text-neon-violet font-arcade text-xs font-bold shrink-0">MAQTU'</span>
+                            <p class="text-xs sm:text-sm text-slate-300">Disandarkan kepada <strong>Tabi'in</strong> (generasi selepas sahabat yang tidak sempat bertemu Nabi ﷺ).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Penapis Interaktif Status Kesahihan Hadis -->
+            <div class="cyber-card rounded-3xl p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="font-arcade text-xs font-bold text-neon-gold uppercase">04 // PENAPIS STATUS KESAHIHAN</span>
+                        <h3 class="font-display text-xl font-extrabold text-white">Kenali 4 Status Hadis (Sahih, Hasan, Dhaif &amp; Maudhu')</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterHadithStatus('all')" class="status-filter-btn px-3.5 py-1.5 rounded-xl font-arcade text-xs font-bold bg-neon-cyan text-cosmic-950">SEMUA (4)</button>
+                        <button onclick="filterHadithStatus('sahih')" class="status-filter-btn px-3.5 py-1.5 rounded-xl font-arcade text-xs font-bold bg-cosmic-950 border border-emerald-500/40 text-emerald-400">SAHIH</button>
+                        <button onclick="filterHadithStatus('hasan')" class="status-filter-btn px-3.5 py-1.5 rounded-xl font-arcade text-xs font-bold bg-cosmic-950 border border-sky-500/40 text-sky-400">HASAN</button>
+                        <button onclick="filterHadithStatus('dhaif')" class="status-filter-btn px-3.5 py-1.5 rounded-xl font-arcade text-xs font-bold bg-cosmic-950 border border-amber-500/40 text-amber-400">DHAIF</button>
+                        <button onclick="filterHadithStatus('maudhu')" class="status-filter-btn px-3.5 py-1.5 rounded-xl font-arcade text-xs font-bold bg-cosmic-950 border border-rose-500/40 text-rose-400">MAUDHU'</button>
+                    </div>
+                </div>
+
+                <div id="status-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div data-status="sahih" class="status-card p-5 rounded-2xl bg-cosmic-950 border border-emerald-500/40 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-arcade text-xs font-bold">HADIS SAHIH</span>
+                            <span class="text-xs font-bold text-emerald-400">✔ WAJIB DIJADIKAN HUJAH</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Sanadnya bersambung, diriwayatkan oleh perawi yang adil dan sangat kuat ingatannya (<em>dhabt</em>), serta tiada kecacatan (<em>syaz</em> atau <em>illah</em>). Kesemua 7 hadis dalam modul <strong>HadithPlay</strong> ini berstatus <strong>Sahih</strong>.</p>
+                    </div>
+
+                    <div data-status="hasan" class="status-card p-5 rounded-2xl bg-cosmic-950 border border-sky-500/40 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-400 font-arcade text-xs font-bold">HADIS HASAN</span>
+                            <span class="text-xs font-bold text-sky-400">✔ DITERIMA SEBAGAI HUJAH</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Memenuhi syarat hadis sahih, cuma tahap ketepatan ingatan (<em>dhabt</em>) perawinya sedikit ringan berbanding perawi hadis sahih. Ia tetap sahih dan diterima dalam syariat Islam.</p>
+                    </div>
+
+                    <div data-status="dhaif" class="status-card p-5 rounded-2xl bg-cosmic-950 border border-amber-500/40 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-400 font-arcade text-xs font-bold">HADIS DHAIF (LEMAH)</span>
+                            <span class="text-xs font-bold text-amber-400">⚠ TIDAK BOLEH HUKUM AKIDAH/HALAL-HARAM</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Hadis yang kehilangan satu atau lebih syarat penerimaan (contohnya sanad terputus atau perawi lemah ingatan). Tidak boleh dijadikan dalil penetapan hukum syarak.</p>
+                    </div>
+
+                    <div data-status="maudhu" class="status-card p-5 rounded-2xl bg-cosmic-950 border border-rose-500/40 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-arcade text-xs font-bold">HADIS MAUDHU' (PALSU)</span>
+                            <span class="text-xs font-bold text-rose-400">✖ HARAM DISEBARKAN</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Rekaan atau dusta yang disandarkan secara palsu kepada Nabi Muhammad ﷺ. Haram meriwayatkan atau menyebarkannya di WhatsApp/media sosial kecuali untuk menyatakan kepalsuannya.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Kitab Rujukan Utama (Kutub al-Sittah & Hadis 40 Imam Nawawi) -->
+            <div class="cyber-card rounded-3xl p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="font-arcade text-xs font-bold text-neon-cyan uppercase">05 // KITAB RUJUKAN UTAMA</span>
+                        <h3 class="font-display text-xl font-extrabold text-white">Kutub al-Sittah (6 Kitab Utama Hadis) &amp; Hadis 40 Imam Nawawi</h3>
+                    </div>
+                    <a href="https://sunnah.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-neon-cyan/15 hover:bg-neon-cyan hover:text-cosmic-950 border border-neon-cyan/50 text-neon-cyan font-arcade text-xs font-bold inline-flex items-center gap-2 transition-colors">
+                        <span>Portal Rasmi Sunnah.com</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+                <!-- Kitab Utama Projek: Al-Arba'in al-Nawawiyyah -->
+                <div class="p-5 rounded-2xl bg-gradient-to-r from-neon-violet/15 via-cosmic-950 to-neon-cyan/15 border border-neon-violet/50 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded bg-neon-gold text-cosmic-950 font-arcade text-[11px] font-extrabold">KITAB TERAS MODUL</span>
+                            <span class="text-xs text-neon-cyan font-bold">Imam Yahya bin Syaraf al-Nawawi (w. 676H)</span>
+                        </div>
+                        <h4 class="font-display text-lg font-extrabold text-white">Al-Arba'in al-Nawawiyyah (Hadis 40 Imam Nawawi)</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Himpunan 42 hadis pilihan yang merangkumi kaedah-kaedah utama agama Islam, akidah, ibadah, akhlak, dan muamalat seharian.</p>
+                    </div>
+                    <a href="https://sunnah.com/nawawi40" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-neon-violet hover:bg-purple-500 text-white font-arcade text-xs font-bold shrink-0 inline-flex items-center gap-2 transition-colors">
+                        <span>Buka di Sunnah.com</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Kutub al-Sittah Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <a href="https://sunnah.com/bukhari" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-cosmic-950 border border-slate-800 hover:border-neon-cyan transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-bold text-white group-hover:text-neon-cyan">1. Sahih al-Bukhari</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+                        </div>
+                        <p class="text-xs text-neon-emerald mt-0.5">Imam Muhammad bin Ismail al-Bukhari (w. 256H)</p>
+                        <p class="text-xs text-slate-400 mt-1.5">Kitab paling sahih selepas al-Quran dengan syarat sanad yang sangat ketat.</p>
+                    </a>
+
+                    <a href="https://sunnah.com/muslim" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-cosmic-950 border border-slate-800 hover:border-neon-cyan transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-bold text-white group-hover:text-neon-cyan">2. Sahih Muslim</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+                        </div>
+                        <p class="text-xs text-neon-emerald mt-0.5">Imam Muslim bin al-Hajjaj al-Naisaburi (w. 261H)</p>
+                        <p class="text-xs text-slate-400 mt-1.5">Kitab kedua paling sahih yang terkenal dengan susunan bab dan matan yang sistematik.</p>
+                    </a>
+
+                    <a href="https://sunnah.com/abudawud" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-cosmic-950 border border-slate-800 hover:border-neon-cyan transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-bold text-white group-hover:text-neon-cyan">3. Sunan Abi Dawud</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+                        </div>
+                        <p class="text-xs text-neon-emerald mt-0.5">Imam Abu Dawud al-Sijistani (w. 275H)</p>
+                        <p class="text-xs text-slate-400 mt-1.5">Menghimpunkan hadis-hadis hukum fekah sebagai rujukan utama para fuqaha.</p>
+                    </a>
+
+                    <a href="https://sunnah.com/tirmidhi" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-cosmic-950 border border-slate-800 hover:border-neon-cyan transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-bold text-white group-hover:text-neon-cyan">4. Jami' al-Tirmidhi</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+                        </div>
+                        <p class="text-xs text-neon-emerald mt-0.5">Imam Abu Isa al-Tirmidhi (w. 279H)</p>
+                        <p class="text-xs text-slate-400 mt-1.5">Terkenal kerana menyertakan penilaian darjat hadis serta pandangan mazhab ulama.</p>
+                    </a>
+
+                    <a href="https://sunnah.com/nasai" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-cosmic-950 border border-slate-800 hover:border-neon-cyan transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-bold text-white group-hover:text-neon-cyan">5. Sunan al-Nasa'i</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+                        </div>
+                        <p class="text-xs text-neon-emerald mt-0.5">Imam Ahmad bin Syu'aib al-Nasa'i (w. 303H)</p>
+                        <p class="text-xs text-slate-400 mt-1.5">Dikenali sebagai <em>al-Sunan al-Sughra</em> dengan kriteria pemilihan perawi yang teliti.</p>
+                    </a>
+
+                    <a href="https://sunnah.com/ibnmajah" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-cosmic-950 border border-slate-800 hover:border-neon-cyan transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-bold text-white group-hover:text-neon-cyan">6. Sunan Ibn Majah</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-neon-cyan"></i>
+                        </div>
+                        <p class="text-xs text-neon-emerald mt-0.5">Imam Muhammad bin Yazid Ibn Majah (w. 273H)</p>
+                        <p class="text-xs text-slate-400 mt-1.5">Melengkapkan komponen <em>Kutub al-Sittah</em> dengan susunan bab fekah dan adab yang kemas.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 3: ARKIB HADIS 40 (7 MODUL & RUJUKAN SUNNAH.COM)         -->
+        <!-- ============================================================ -->
+        <section id="tab-arkib" class="tab-panel hidden space-y-6">
+            <div class="cyber-card-cyan rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="font-arcade text-xs font-bold text-neon-emerald uppercase">KOLEKSI TERPILIH // AL-ARBA'IN AL-NAWAWIYYAH</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Arkib 7 Hadis 40 Imam Nawawi</h2>
+                    <p class="text-slate-300 text-sm mt-1">Baca matan Arab, maksud terjemahan, aplikasi situasi kehidupan mahasiswa di kampus, serta pautan pengesahan rasmi ke <strong>Sunnah.com</strong>.</p>
+                </div>
+                <button onclick="switchConsoleTab('arena')" class="px-4 py-2.5 rounded-xl bg-neon-gold text-cosmic-950 font-arcade text-xs font-extrabold shrink-0 hover:bg-amber-300 transition-colors">
+                    Uji Kefahaman di Arena &rarr;
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Selector List (7 Hadiths) -->
+                <div id="arkib-selector-list" class="lg:col-span-4 space-y-2.5">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+
+                <!-- Right Detailed Reader Card -->
+                <div id="arkib-detail-panel" class="lg:col-span-8 cyber-card rounded-3xl p-6 sm:p-8">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 4: ARENA MINI-GAMES & ZEP QUIZ                           -->
+        <!-- ============================================================ -->
+        <section id="tab-arena" class="tab-panel hidden space-y-8">
+            
+            <!-- 1. ZEP QUIZ 2D METAVERSE PORTAL -->
+            <div class="cyber-card rounded-3xl p-6 sm:p-8 border-neon-violet/50 bg-gradient-to-br from-cosmic-900 via-cosmic-950 to-[#1e103d]">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-violet/20 border border-neon-violet/50 text-neon-violet font-arcade text-xs font-bold">
+                            <i data-lucide="globe" class="w-3.5 h-3.5"></i> DUNIA MAYA 2D INTERAKTIF // ZEP QUIZ
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Arena ZEP Quiz Hadis 40</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Gerakkan avatar anda di dalam ruang maya 2D <strong>ZEP Quiz</strong> dan jawab cabaran kuiz masa nyata bersama rakan-rakan!
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <a href="https://quiz.zep.us/en/play/QPxAe7" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-neon-violet hover:bg-purple-500 text-white font-arcade text-xs font-extrabold flex items-center gap-2 glow-violet transition-all">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            <span>BUKA SKRIN PENUH</span>
+                        </a>
+                        <button onclick="toggleZepEmbed()" id="btn-toggle-zep" class="px-5 py-3 rounded-xl bg-cosmic-800 hover:bg-cosmic-850 border border-neon-cyan/50 text-neon-cyan font-arcade text-xs font-bold flex items-center gap-2 transition-all">
+                            <i data-lucide="monitor-play" class="w-4 h-4"></i>
+                            <span>MAIN DI SINI (EMBED)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Collapsible ZEP Quiz Iframe -->
+                <div id="zep-embed-container" class="hidden mt-6 rounded-2xl overflow-hidden border border-neon-violet/50 bg-cosmic-950">
+                    <div class="px-4 py-2 bg-cosmic-900 border-b border-slate-800 flex items-center justify-between text-xs">
+                        <span class="font-mono text-neon-cyan">https://quiz.zep.us/en/play/QPxAe7</span>
+                        <button onclick="toggleZepEmbed()" class="text-rose-400 hover:text-rose-300 font-bold">Tutup Paparan &times;</button>
+                    </div>
+                    <iframe id="zep-iframe" src="" class="w-full h-[460px] border-0" allow="camera; microphone; fullscreen"></iframe>
+                </div>
+            </div>
+
+            <!-- 2. INTERACTIVE CYBER-ARCADE CONSOLE (GAME A & GAME B) -->
+            <div id="arena-console-box" class="cyber-card-cyan rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                    <div>
+                        <span class="font-arcade text-xs font-bold text-neon-cyan uppercase">BUILT-IN ARCADE ENGINE // GAME A &amp; GAME B</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Permainan Mini Interaktif Hadis 40</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Pilih <strong>Game A (Padanan Matan &amp; Makna)</strong> atau <strong>Game B (Misi Situasi Kampus)</strong> di bawah untuk mengumpul XP dan membuka 8 Lencana Neon!</p>
+                    </div>
+
+                    <!-- 2-Game Mode Switcher Tabs (Game A & Game B) -->
+                    <div class="flex flex-wrap gap-1.5 bg-cosmic-950 p-1.5 rounded-2xl border border-slate-800">
+                        <button onclick="switchArenaGameMode('match')" id="mode-btn-match" class="arena-mode-btn px-4 py-2 rounded-xl font-arcade text-xs font-bold bg-neon-cyan text-cosmic-950 glow-cyan flex items-center gap-1.5 transition-all">
+                            <i data-lucide="puzzle" class="w-4 h-4"></i> <span>GAME A: PADANAN MATAN &amp; MAKNA</span>
+                        </button>
+                        <button onclick="switchArenaGameMode('quiz')" id="mode-btn-quiz" class="arena-mode-btn px-4 py-2 rounded-xl font-arcade text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 transition-all">
+                            <i data-lucide="swords" class="w-4 h-4 text-neon-violet"></i> <span>GAME B: MISI SITUASI KAMPUS</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GAME A: PADANAN MATAN & MAKNA (CYBER PUZZLE) -->
+                <div id="arena-mode-match" class="arena-game-panel space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-cosmic-950/90 border border-neon-gold/40 rounded-2xl p-4">
+                        <div>
+                            <span class="font-arcade text-xs font-bold text-neon-gold uppercase">GAME A // CYBER PUZZLE PADANAN PANTAS</span>
+                            <h3 class="font-display text-lg sm:text-xl font-extrabold text-white">Padanan Matan, Makna &amp; Situasi Kampus</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Klik <strong>1 Kad Potongan Matan Hadis 40</strong> di Lajur A, kemudian klik <strong>1 Kad Terjemahan &amp; Situasi Sebenar di Kampus</strong> yang sepadan di Lajur B sebelum masa tamat!</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="startCyberMatch(1)" class="px-3.5 py-2 rounded-xl bg-cosmic-900 hover:bg-neon-gold hover:text-cosmic-950 border border-neon-gold/50 text-neon-gold font-arcade text-xs font-bold transition-colors">PUSINGAN 1</button>
+                            <button onclick="startCyberMatch(2)" class="px-3.5 py-2 rounded-xl bg-cosmic-900 hover:bg-neon-cyan hover:text-cosmic-950 border border-neon-cyan/50 text-neon-cyan font-arcade text-xs font-bold transition-colors">PUSINGAN 2</button>
+                        </div>
+                    </div>
+
+                    <div id="cyber-match-stage" class="bg-cosmic-950 border border-slate-800 rounded-2xl p-5 sm:p-7">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- GAME B: SIMULATOR SITUASI KEHIDUPAN MAHASISWA -->
+                <div id="arena-mode-quiz" class="arena-game-panel hidden space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p class="text-xs sm:text-sm text-slate-300">Pilih kategori hadis atau Misi Kombo Mega di bawah untuk membuka lencana setiap hadis:</p>
+                        <!-- Speedrun Timer Toggle -->
+                        <div class="flex items-center gap-3 bg-cosmic-950 px-4 py-2 rounded-2xl border border-slate-800 self-start sm:self-center">
+                            <i data-lucide="timer" class="w-4 h-4 text-neon-gold"></i>
+                            <span class="text-xs font-bold text-slate-200">Mod Speedrun (20s):</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="speedrun-toggle" class="sr-only peer" onchange="toggleSpeedrunMode()">
+                                <div class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-gold"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Mission Selector Buttons -->
+                    <div id="arena-mission-pills" class="flex flex-wrap gap-2">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Active Quiz Battle Console -->
+                    <div id="arena-battle-screen" class="bg-cosmic-950 border border-slate-800 rounded-2xl p-5 sm:p-7">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. KOLEKSI 8 LENCANA NEON & PAPAN SKOR PEMAIN -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 8 Neon Badges -->
+                <div class="lg:col-span-6 cyber-card rounded-3xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="font-arcade text-xs font-bold text-neon-gold uppercase">PENCAPAIAN PEMAIN</span>
+                            <h2 class="font-display text-xl font-extrabold text-white">Koleksi 8 Lencana Neon</h2>
+                        </div>
+                        <span id="arena-badge-counter" class="px-3 py-1 rounded-full bg-neon-gold/15 border border-neon-gold/40 text-neon-gold font-arcade text-xs font-bold">0 / 8</span>
+                    </div>
+                    <div id="arena-badges-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Player Scoreboard (No Dummy Names) -->
+                <div class="lg:col-span-6 cyber-card rounded-3xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-arcade text-xs font-bold text-neon-cyan uppercase">REKOD PENCAPAIAN SEMASA</span>
+                            <h2 class="font-display text-xl font-extrabold text-white">Kad Skor &amp; Status Mahasiswa</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="player-alias-input" placeholder="Nama / Fakulti Anda" maxlength="24" class="px-3 py-1.5 rounded-xl bg-cosmic-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-neon-cyan">
+                            <button onclick="savePlayerAlias()" class="px-3 py-1.5 rounded-xl bg-neon-cyan text-cosmic-950 font-arcade text-xs font-bold hover:bg-teal-300">SIMPAN</button>
+                        </div>
+                    </div>
+                    <div id="arcade-leaderboard-list" class="space-y-2.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. BORANG SOAL SELIDIK RASMI GOOGLE FORM -->
+            <div class="cyber-card rounded-3xl p-6 sm:p-8 space-y-6 border-neon-emerald/50">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                    <div class="space-y-1.5 max-w-2xl">
+                        <span class="font-arcade text-xs font-bold text-neon-emerald uppercase">PENILAIAN PENGGUNA // GOOGLE FORM RASMI</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white">Soal Selidik Maklum Balas Pelajar (Skala Likert 1–5)</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Bantu penyelidikan kami dengan menjawab soal selidik ringkas di <strong>Google Form</strong> rasmi. Semua data maklum balas anda akan direkodkan terus untuk penilaian tahap kefahaman dan pengalaman pengguna <strong>HadithPlay</strong>.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <a href="https://forms.gle/7TVH1bA5fcSMd9te7" target="_blank" rel="noopener noreferrer" onclick="claimSurveyReward()" class="px-6 py-3.5 rounded-2xl bg-neon-emerald hover:bg-sky-400 text-cosmic-950 font-arcade text-xs font-extrabold flex items-center gap-2 glow-cyan transition-all">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            <span>ISI GOOGLE FORM (+50 XP)</span>
+                        </a>
+                        <button type="button" onclick="copyGoogleFormLink()" class="px-4 py-3.5 rounded-2xl bg-cosmic-950 hover:bg-cosmic-800 border border-slate-700 text-slate-200 font-arcade text-xs font-bold flex items-center gap-2 transition-colors">
+                            <i data-lucide="copy" class="w-4 h-4 text-neon-cyan"></i>
+                            <span>SALIN PAUTAN</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Bahagian Soal Selidik & Status -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-cosmic-950 border border-slate-800 space-y-1.5">
+                        <span class="font-arcade text-xs font-bold text-neon-cyan">BAHAGIAN A // DEMOGRAFI</span>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Maklumat jantina, tahun pengajian, dan latar belakang bidang pengajian mahasiswa.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cosmic-950 border border-slate-800 space-y-1.5">
+                        <span class="font-arcade text-xs font-bold text-neon-violet">BAHAGIAN B // KEFAHAMAN</span>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Penilaian kefahaman <em>Ulum Hadith</em>, 7 Hadis 40 Imam Nawawi, dan rujukan <strong>Sunnah.com</strong>.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cosmic-950 border border-slate-800 space-y-1.5">
+                        <span class="font-arcade text-xs font-bold text-neon-gold">BAHAGIAN C // GAMIFIKASI</span>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Pengalaman akses Kod QR, <strong>ZEP Quiz</strong>, <strong>Padanan Matan</strong>, dan <strong>Misi Situasi Kampus</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-slate-400">
+                    <span class="font-mono text-neon-cyan">Pautan Rasmi: https://forms.gle/7TVH1bA5fcSMd9te7</span>
+                    <span id="survey-count-label">Status pengisian pada sesi ini: Belum dibuka</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-cosmic-950 border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400">
+        <p class="font-display font-bold text-slate-200">HADITHPLAY // Platform Pembelajaran Gamifikasi Hadis 40 Imam Nawawi</p>
+        <p class="mt-1">Semua rujukan matan dan takhrij hadis dipautkan terus ke sumber sahih <a href="https://sunnah.com" target="_blank" rel="noopener noreferrer" class="text-neon-cyan underline">Sunnah.com</a>.</p>
+    </footer>
+
+    <!-- ==================== CUSTOM MODAL & TOAST ==================== -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cosmic-900 border border-rose-500/50 rounded-3xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center gap-3 text-rose-400">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                <h3 class="font-display text-lg font-extrabold text-white">Set Semula Kemajuan Demo?</h3>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">Tindakan ini akan mengosongkan semua XP, lencana, dan skor semasa supaya pengunjung pameran baharu boleh mencuba dari mula.</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-cosmic-800 text-slate-300 text-xs font-bold">Batal</button>
+                <button onclick="confirmResetDemo()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-arcade text-xs font-bold">YA, RESET SEKARANG</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cyber-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-cosmic-900 border border-neon-cyan text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+        <i data-lucide="sparkles" class="w-5 h-5 text-neon-cyan shrink-0"></i>
+        <p id="cyber-toast-msg" class="text-xs sm:text-sm font-semibold"></p>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+    <script>
+        // 1. DATA 7 HADIS 40 IMAM NAWAWI (PAUTAN SUNNAH.COM SAHAJA)
+        const hadithModules = [
+            {
+                id: 'h1',
+                hadithNum: 'Hadis ke-1',
+                title: 'Niat & Keikhlasan dalam Menuntut Ilmu',
+                theme: 'Niat & Integriti Akademik',
+                status: 'Sahih',
+                narrator: 'Umar bin al-Khattab r.a.',
+                source: 'Sahih al-Bukhari (No. 1) & Sahih Muslim (No. 1907)',
+                sunnahUrl: 'https://sunnah.com/nawawi40:1',
+                arabic: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا أَوِ امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ',
+                translation: 'Sesungguhnya setiap amalan itu bergantung kepada niat, dan sesungguhnya bagi setiap seseorang itu apa yang dia niatkan. Maka sesiapa yang hijrahnya kepada Allah dan Rasul-Nya, maka hijrahnya itu kepada Allah dan Rasul-Nya; dan sesiapa yang hijrahnya kerana dunia yang ingin diperolehinya atau kerana wanita yang ingin dikahwininya, maka hijrahnya itu kepada apa yang dia hijrahkan.',
+                lessons: [
+                    'Niat merupakan neraca penentu sama ada amalan harian mahasiswa bernilai ibadah atau sekadar rutin duniawi.',
+                    'Menuntut ilmu di universiti dengan niat mencari keredhaan Allah serta memberi manfaat kepada ummah mendatangkan ganjaran pahala berterusan.',
+                    'Keikhlasan membentengi pelajar daripada sifat riak, menunjuk-nunjuk pointer, atau menipu dalam tugasan.'
+                ],
+                campusApp: 'Memulakan setiap sesi kuliah, ulang kaji peperiksaan, dan tugasan kumpulan dengan doa serta niat ikhlas kerana Allah SWT, bukan semata-mata mengejar pujian manusia.',
+                badgeName: 'Pengemudi Niat',
+                badgeIcon: 'compass'
+            },
+            {
+                id: 'h6',
+                hadithNum: 'Hadis ke-6',
+                title: 'Halal, Haram & Menjauhi Syubhah',
+                theme: 'Integriti & Gaya Hidup Kampus',
+                status: 'Sahih',
+                narrator: 'Al-Nu’man bin Basyir r.a.',
+                source: 'Sahih al-Bukhari (No. 52) & Sahih Muslim (No. 1599)',
+                sunnahUrl: 'https://sunnah.com/nawawi40:6',
+                arabic: 'إِنَّ الْحَلَالَ بَيِّنٌ، وَإِنَّ الْحَرَامَ بَيِّنٌ، وَبَيْنَهُمَا مُشْتَبِهَاتٌ لَا يَعْلَمُهُنَّ كَثِيرٌ مِنَ النَّاسِ، فَمَنِ اتَّقَى الشُّبُهَاتِ اسْتَبْرَأَ لِدِينِهِ وَعِرْضِهِ',
+                translation: 'Sesungguhnya yang halal itu jelas dan yang haram itu jelas, dan di antara kedua-duanya terdapat perkara-perkara syubhah (samar-samar) yang tidak diketahui oleh kebanyakan manusia. Maka sesiapa yang memelihara dirinya daripada perkara syubhah, sesungguhnya dia telah membersihkan agama dan maruah dirinya.',
+                lessons: [
+                    'Syariat Islam telah menetapkan garis panduan jelas antara perkara halal dan haram.',
+                    'Meninggalkan perkara yang meragukan (syubhah) menyelamatkan maruah diri dan kebersihan hati penuntut ilmu.',
+                    'Hati merupakan raja kepada seluruh anggota badan; apabila hati bersih daripada sumber syubhah, mudah menerima cahaya ilmu.'
+                ],
+                campusApp: 'Memastikan status logo halal ketika membeli makanan di luar kampus, serta menjaga amanah penggunaan wang pinjaman/biasiswa pendidikan dan elak plagiat.',
+                badgeName: 'Penjaga Integriti',
+                badgeIcon: 'shield-check'
+            },
+            {
+                id: 'h13',
+                hadithNum: 'Hadis ke-13',
+                title: 'Kasih Sayang & Ukhuwah Sesama Rakan',
+                theme: 'Ukhuwah & Kerja Berpasukan',
+                status: 'Sahih',
+                narrator: 'Anas bin Malik r.a.',
+                source: 'Sahih al-Bukhari (No. 13) & Sahih Muslim (No. 45)',
+                sunnahUrl: 'https://sunnah.com/nawawi40:13',
+                arabic: 'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبَّ لِنَفْسِهِ',
+                translation: 'Tidak sempurna iman seseorang daripada kamu sehinggalah dia mengasihi saudaranya sebagaimana dia mengasihi dirinya sendiri.',
+                lessons: [
+                    'Kesempurnaan iman berkait rapat dengan empati sosial dan bebas daripada sifat hasad dengki.',
+                    'Mahasiswa yang berjaya ialah yang suka berkongsi nota kuliah dan membantu rakan yang lemah dalam pelajaran.',
+                    'Ukhuwah yang ikhlas melahirkan persekitaran kolej kediaman dan fakulti yang harmoni.'
+                ],
+                campusApp: 'Berkongsi nota ulang kaji sebelum peperiksaan akhir, bekerjasama secara adil dalam tugasan berkumpulan (group assignment), dan membantu rakan sebilik yang kesusahan.',
+                badgeName: 'Dutawira Ukhuwah',
+                badgeIcon: 'heart-handshake'
+            },
+            {
+                id: 'h15',
+                hadithNum: 'Hadis ke-15',
+                title: 'Adab Lisan, Media Sosial & Memuliakan Tetamu',
+                theme: 'Etika Digital & Komunikasi',
+                status: 'Sahih',
+                narrator: 'Abu Hurairah r.a.',
+                source: 'Sahih al-Bukhari (No. 6018) & Sahih Muslim (No. 47)',
+                sunnahUrl: 'https://sunnah.com/nawawi40:15',
+                arabic: 'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ',
+                translation: 'Sesiapa yang beriman kepada Allah dan Hari Akhirat, maka hendaklah dia berkata yang baik atau diam. Sesiapa yang beriman kepada Allah dan Hari Akhirat, maka hendaklah dia memuliakan jirannya. Dan sesiapa yang beriman kepada Allah dan Hari Akhirat, maka hendaklah dia memuliakan tetamunya.',
+                lessons: [
+                    'Pada era digital, jari yang menaip di media sosial dan grup WhatsApp mengambil hukum yang sama seperti lisan.',
+                    'Diam daripada mengumpat, menyebar fitnah, atau berkongsi hadis palsu merupakan tanda keimanan.',
+                    'Menghormati jiran bilik kolej kediaman dan memuliakan tetamu mencerminkan keindahan akhlak Muslim.'
+                ],
+                campusApp: 'Menyemak kesahihan berita dan status hadis di Sunnah.com sebelum menekan butang "Forward" dalam grup WhatsApp kampus serta menjaga adab berkomunikasi dengan pensyarah.',
+                badgeName: 'Siber Berhemah',
+                badgeIcon: 'message-square-check'
+            },
+            {
+                id: 'h16',
+                hadithNum: 'Hadis ke-16',
+                title: 'Mengawal Kemarahan (La Taghdab)',
+                theme: 'Kecerdasan Emosi Mahasiswa',
+                status: 'Sahih',
+                narrator: 'Abu Hurairah r.a.',
+                source: 'Sahih al-Bukhari (No. 6116)',
+                sunnahUrl: 'https://sunnah.com/nawawi40:16',
+                arabic: 'أَنَّ رَجُلًا قَالَ لِلنَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: أَوْصِنِي، قَالَ: لَا تَغْضَبْ، فَرَدَّدَ مِرَارًا، قَالَ: لَا تَغْضَبْ',
+                translation: 'Sesungguhnya seorang lelaki berkata kepada Nabi ﷺ: "Berilah wasiat kepadaku." Baginda bersabda: "Janganlah engkau marah." Lelaki itu mengulangi permintaannya beberapa kali, lalu baginda tetap bersabda: "Janganlah engkau marah."',
+                lessons: [
+                    'Kemarahan yang tidak dikawal menjadi punca kerosakan hubungan persahabatan dan tindakan terburu-buru.',
+                    'Kekuatan sebenar seorang mahasiswa bukan pada kekerasan fizikal, tetapi keupayaan mengawal emosi ketika tertekan.',
+                    'Cara meredakan marah menurut Sunnah: membaca Ta’awwudz, berwuduk, dan mengubah posisi (duduk atau berbaring).'
+                ],
+                campusApp: 'Mengawal emosi dengan tenang apabila berdepan tekanan tarikh akhir (deadline) tugasan, salah faham dengan ahli kumpulan, atau kesesakan di kampus.',
+                badgeName: 'Pengawal Emosi',
+                badgeIcon: 'flame-kindling'
+            },
+            {
+                id: 'h18',
+                hadithNum: 'Hadis ke-18',
+                title: 'Takwa & Akhlak Mulia di Mana Sahaja',
+                theme: 'Jati Diri & Akhlak Mahasiswa',
+                status: 'Sahih / Hasan Sahih',
+                narrator: 'Abu Dzar & Mu’adz bin Jabal r.a.',
+                source: 'Jami’ al-Tirmidhi (No. 1987)',
+                sunnahUrl: 'https://sunnah.com/nawawi40:18',
+                arabic: 'اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ',
+                translation: 'Bertakwalah kepada Allah di mana sahaja engkau berada, iringilah kejahatan dengan kebaikan nescaya kebaikan itu akan menghapuskannya, dan bergaullah dengan manusia dengan akhlak yang baik.',
+                lessons: [
+                    'Takwa bukan hanya di masjid atau ketika musim peperiksaan, tetapi ketika bersendirian di bilik kolej dan di alam maya.',
+                    'Setiap manusia melakukan kesilapan; segera bertaubat dan melakukan amal kebaikan dapat memadamkan kesan dosa.',
+                    'Akhlak mulia menjadi dakwah bil-hal paling berkesan di universiti.'
+                ],
+                campusApp: 'Menjaga solat fardu walaupun sibuk dengan aktiviti kokurikulum kampus, segera memohon maaf jika tersilap kata, dan menyantuni semua warga kampus.',
+                badgeName: 'Permata Akhlak',
+                badgeIcon: 'sparkles'
+            },
+            {
+                id: 'h27',
+                hadithNum: 'Hadis ke-27',
+                title: 'Kebaikan vs Dosa (Neraca Hati Nurani)',
+                theme: 'Kejujuran & Keputusan Moral',
+                status: 'Sahih',
+                narrator: 'Al-Nawwas bin Sam’an r.a.',
+                source: 'Sahih Muslim (No. 2553)',
+                sunnahUrl: 'https://sunnah.com/nawawi40:27',
+                arabic: 'الْبِرُّ حُسْنُ الْخُلُقِ، وَالْإِثْمُ مَا حَاكَ فِي صَدْرِكَ وَكَرِهْتَ أَنْ يَطَّلِعَ عَلَيْهِ النَّاسُ',
+                translation: 'Kebaikan itu ialah akhlak yang mulia, manakala dosa itu ialah apa yang meresahkan di dalam dadamu dan engkau benci jika diketahui oleh manusia lain.',
+                lessons: [
+                    'Fitrah hati yang suci sentiasa tenang dengan kebaikan dan berasa gelisah apabila melakukan dosa.',
+                    'Tanda sesuatu perbuatan itu salah ialah apabila kita takut perbuatan tersebut diketahui oleh pensyarah, ibu bapa, atau rakan.',
+                    'Kejujuran diri membina keperibadian pemimpin masa depan yang beramanah.'
+                ],
+                campusApp: 'Menolak godaan meniru jawapan rakan dalam dewan peperiksaan atau mengimbas kod QR kehadiran bagi pihak rakan yang ponteng kuliah.',
+                badgeName: 'Neraca Fitrah',
+                badgeIcon: 'scale'
+            }
+        ];
+
+        // 2A. BANK DATA GAME A: PADANAN MATAN & MAKNA (CYBER PUZZLE)
+        const cyberMatchRounds = {
+            1: [
+                {
+                    id: 'm1',
+                    arabic: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ',
+                    ref: 'Hadis ke-1 (Sunnah.com/nawawi40:1)',
+                    meaning: 'Amalan bergantung kepada niat — membetulkan niat belajar di universiti ikhlas kerana Allah SWT.'
+                },
+                {
+                    id: 'm2',
+                    arabic: 'فَمَنِ اتَّقَى الشُّبُهَاتِ اسْتَبْرَأَ لِدِينِهِ',
+                    ref: 'Hadis ke-6 (Sunnah.com/nawawi40:6)',
+                    meaning: 'Menjauhi perkara syubhah — memilih makanan halal & menjaga amanah biasiswa/tugasan.'
+                },
+                {
+                    id: 'm3',
+                    arabic: 'حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ',
+                    ref: 'Hadis ke-13 (Sunnah.com/nawawi40:13)',
+                    meaning: 'Mengasihi saudara seperti diri sendiri — berkongsi nota kuliah & membantu rakan sepasukan.'
+                },
+                {
+                    id: 'm4',
+                    arabic: 'فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',
+                    ref: 'Hadis ke-15 (Sunnah.com/nawawi40:15)',
+                    meaning: 'Berkata baik atau diam — menyemak kesahihan hadis sebelum berkongsi di grup WhatsApp.'
+                }
+            ],
+            2: [
+                {
+                    id: 'm5',
+                    arabic: 'لَا تَغْضَبْ',
+                    ref: 'Hadis ke-16 (Sunnah.com/nawawi40:16)',
+                    meaning: 'Janganlah engkau marah — mengawal emosi dengan tenang ketika tertekan menyiapkan tugasan kampus.'
+                },
+                {
+                    id: 'm6',
+                    arabic: 'اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ',
+                    ref: 'Hadis ke-18 (Sunnah.com/nawawi40:18)',
+                    meaning: 'Bertakwalah kepada Allah di mana sahaja — menjaga solat & akhlak walau bersendirian di bilik kolej.'
+                },
+                {
+                    id: 'm7',
+                    arabic: 'وَالْإِثْمُ مَا حَاكَ فِي صَدْرِكَ',
+                    ref: 'Hadis ke-27 (Sunnah.com/nawawi40:27)',
+                    meaning: 'Dosa meresahkan dada — menolak perbuatan meniru dalam peperiksaan atau menipu QR kehadiran.'
+                },
+                {
+                    id: 'm8',
+                    arabic: 'الْبِرُّ حُسْنُ الْخُلُقِ',
+                    ref: 'Hadis ke-27 (Sunnah.com/nawawi40:27)',
+                    meaning: 'Kebaikan itu akhlak yang mulia — menyantuni pensyarah, staf, dan rakan sekampus dengan sopan.'
+                }
+            ]
+        };
+
+        // 2B. BANK SOALAN GAME B: MISI SITUASI KAMPUS
+        const quizBank = [
+            {
+                hadithId: 'h1',
+                tag: 'Hadis ke-1 // Niat',
+                question: 'Aiman belajar bersungguh-sungguh untuk peperiksaan akhir semata-mata mahu menunjuk keputusan cemerlang dan merendahkan rakan sekuliah. Apakah nasihat terbaik berdasarkan Hadis ke-1?',
+                options: [
+                    'Teruskan sahaja kerana pointer tinggi lebih penting daripada niat hati.',
+                    'Betulkan niat menuntut ilmu ikhlas kerana Allah SWT dan untuk memberi manfaat kepada ummah.',
+                    'Berhenti mengulang kaji supaya tidak timbul rasa bangga diri.'
+                ],
+                correct: 1,
+                explanation: 'Hadis ke-1 (Sahih al-Bukhari No. 1) menegaskan setiap amalan dinilai mengikut niat. Niat menuntut ilmu kerana Allah menjadikan usaha ulang kaji bernilai ibadah.'
+            },
+            {
+                hadithId: 'h6',
+                tag: 'Hadis ke-6 // Syubhah',
+                question: 'Ketika membeli makanan di gerai luar kampus, Sarah ragu-ragu kerana terdapat bahan yang tidak pasti status halalnya. Apakah tindakan selari dengan Hadis ke-6?',
+                options: [
+                    'Beli sahaja selagi makanan itu kelihatan sedap dan murah.',
+                    'Meninggalkan makanan syubhah tersebut dan memilih kedai yang jelas halal bagi menjaga agama dan maruah.',
+                    'Membeli dan memberikannya kepada rakan sebilik.'
+                ],
+                correct: 1,
+                explanation: 'Hadis ke-6 (Sahih Muslim No. 1599) mengajar bahawa sesiapa yang memelihara diri daripada perkara syubhah telah membersihkan agama dan maruah dirinya.'
+            },
+            {
+                hadithId: 'h13',
+                tag: 'Hadis ke-13 // Ukhuwah',
+                question: 'Rakan sekuliah anda terlepas kuliah kerana demam dan meminta nota ringkas menjelang kuiz. Apakah tindakan yang mencerminkan kesempurnaan iman dalam Hadis ke-13?',
+                options: [
+                    'Menyimpan nota sendiri supaya markah kuiz kita paling tinggi di dalam kelas.',
+                    'Berkongsi nota dengan ikhlas kerana mengasihi rakan sebagaimana mengasihi diri sendiri.',
+                    'Memberikan nota yang tidak lengkap supaya dia tetap ketinggalan.'
+                ],
+                correct: 1,
+                explanation: 'Hadis ke-13 menegaskan tidak sempurna iman seseorang sehingga dia mengasihi saudaranya sebagaimana dia mengasihi dirinya sendiri.'
+            },
+            {
+                hadithId: 'h15',
+                tag: 'Hadis ke-15 // Adab Digital',
+                question: 'Anda menerima mesej tular di WhatsApp yang mendakwa "Barangsiapa menyebarkan mesej ini akan masuk syurga tanpa hisab", tetapi tiada rujukan kitab sahih. Apakah tindakan tepat mengikut Hadis ke-15?',
+                options: [
+                    'Terus sebarkan ke semua grup kolej untuk mendapat pahala segera.',
+                    'Tahan diri (diam), semak kesahihan di Sunnah.com, dan elak menyebarkan riwayat palsu.',
+                    'Ubah ayat tersebut dan hantar semula tanpa semakan.'
+                ],
+                correct: 1,
+                explanation: 'Hadis ke-15 memerintahkan "berkata baik atau diam". Menyemak kesahihan hadis mengelakkan kita terjebak menyebarkan hadis palsu.'
+            },
+            {
+                hadithId: 'h16',
+                tag: 'Hadis ke-16 // Kawal Marah',
+                question: 'Ahli kumpulan tugasan anda menghantar bahagian kerjanya lewat sehingga anda berasa sangat marah. Apakah pesanan utama Rasulullah ﷺ dalam Hadis ke-16?',
+                options: [
+                    'Memarahinya di dalam grup WhatsApp di hadapan semua ahli lain.',
+                    'Mengawal kemarahan (La taghdab), bertenang, dan berbincang mencari jalan penyelesaian secara matang.',
+                    'Memadam terus namanya daripada muka hadapan tugasan tanpa berbincang.'
+                ],
+                correct: 1,
+                explanation: 'Dalam Hadis ke-16 (Sahih al-Bukhari No. 6116), Rasulullah ﷺ mengulang pesan "Janganlah engkau marah" sebagai kunci kebaikan dan kawalan diri.'
+            },
+            {
+                hadithId: 'h18',
+                tag: 'Hadis ke-18 // Takwa & Akhlak',
+                question: 'Semasa tinggal berseorangan di bilik kolej kediaman tanpa pengawasan sesiapa, apakah prinsip Hadis ke-18 yang wajib dipegang oleh seorang mahasiswa?',
+                options: [
+                    'Menjaga akhlak hanya apabila berada di hadapan pensyarah sahaja.',
+                    'Bertakwa kepada Allah di mana sahaja berada, segera bertaubat jika tersilap, dan berakhlak mulia.',
+                    'Melengahkan solat kerana tiada rakan sebilik yang melihat.'
+                ],
+                correct: 1,
+                explanation: 'Hadis ke-18 mengajar supaya bertakwa kepada Allah di mana sahaja kita berada—baik di khalayak ramai mahupun ketika bersendirian.'
+            },
+            {
+                hadithId: 'h27',
+                tag: 'Hadis ke-27 // Kebaikan vs Dosa',
+                question: 'Rakan anda meminta anda mengimbas kod QR kehadiran kuliah bagi pihaknya walaupun dia ponteng tidur di kolej. Anda berasa gelisah dan takut diketahui pensyarah. Mengikut Hadis ke-27, apakah maksud rasa gelisah itu?',
+                options: [
+                    'Ia adalah petanda perbuatan tersebut merupakan dosa yang bertentangan dengan fitrah hati yang suci.',
+                    'Ia hanyalah perasaan gementar biasa yang patut diabaikan.',
+                    'Ia tanda setiakawan yang sejati dalam kehidupan universiti.'
+                ],
+                correct: 0,
+                explanation: 'Hadis ke-27 (Sahih Muslim No. 2553) menjelaskan bahawa dosa ialah apa yang meresahkan di dalam dada dan engkau benci jika diketahui oleh manusia lain.'
+            }
+        ];
+
+        // 3. STATE MANAGEMENT
+        const STORAGE_KEY = 'hadithplay_arcade_univ_v2';
+        let arcadeState = {
+            xp: 0,
+            streak: 0,
+            completedMissions: [],
+            unlockedBadges: [],
+            playerAlias: '',
+            surveyCount: 0,
+            dayMode: false
+        };
+
+        let selectedArkibId = 'h1';
+        let speedrunEnabled = false;
+        let currentQuizQueue = [];
+        let currentQuestionIndex = 0;
+        let currentMissionId = 'all';
+        let quizScore = 0;
+        let timerInterval = null;
+        let timeLeft = 20;
+
+        // Cyber Match State
+        let matchRound = 1;
+        let selectedArabicId = null;
+        let matchedPairs = [];
+        let matchTimerInterval = null;
+        let matchTimeLeft = 45;
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    arcadeState = { ...arcadeState, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.warn('Local storage unavailable');
+            }
+            applyThemeMode();
+            updateHUD();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(arcadeState));
+            } catch (e) {}
+            updateHUD();
+        }
+
+        // DAY / NIGHT MODE TOGGLE
+        function toggleDayNightMode() {
+            arcadeState.dayMode = !arcadeState.dayMode;
+            applyThemeMode();
+            saveState();
+            showCyberToast(arcadeState.dayMode ? 'Mod Siang (Day Mode) diaktifkan!' : 'Mod Malam (Night Mode) diaktifkan!');
+        }
+
+        function applyThemeMode() {
+            const htmlEl = document.documentElement;
+            const label = document.getElementById('theme-toggle-label');
+            const icon = document.getElementById('theme-toggle-icon');
+            if (arcadeState.dayMode) {
+                htmlEl.classList.add('day-mode');
+                if (label) label.textContent = 'NIGHT';
+                if (icon) icon.setAttribute('data-lucide', 'moon');
+            } else {
+                htmlEl.classList.remove('day-mode');
+                if (label) label.textContent = 'DAY';
+                if (icon) icon.setAttribute('data-lucide', 'sun');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function getPlayerRank(xp) {
+            if (xp >= 700) return 'CYBER MUHADDITH';
+            if (xp >= 450) return 'HUFFAZ ARENA';
+            if (xp >= 250) return 'SEEKER OF SUNNAH';
+            if (xp >= 100) return 'APPRENTICE';
+            return 'NOVICE';
+        }
+
+        function updateHUD() {
+            const rank = getPlayerRank(arcadeState.xp);
+            const completedCount = arcadeState.completedMissions.length;
+            const badgeCount = arcadeState.unlockedBadges.length;
+            const progressPct = Math.min(100, Math.max(5, Math.round((arcadeState.xp / 750) * 100)));
+
+            document.getElementById('hud-rank').textContent = rank;
+            document.getElementById('hud-xp-text').textContent = `${arcadeState.xp} XP`;
+            document.getElementById('hud-xp-bar').style.width = `${progressPct}%`;
+            document.getElementById('hud-streak').textContent = `${arcadeState.streak}x`;
+            document.getElementById('hud-completed').textContent = `${completedCount}/7`;
+
+            document.getElementById('lobi-rank-badge').textContent = rank;
+            document.getElementById('lobi-xp').textContent = arcadeState.xp;
+            document.getElementById('lobi-missions').textContent = `${completedCount}/7`;
+            document.getElementById('lobi-badges').textContent = `${badgeCount}/8`;
+            const surveyLabel = document.getElementById('survey-count-label');
+            if (surveyLabel) {
+                surveyLabel.textContent = arcadeState.surveyCount > 0
+                    ? `Status pengisian pada sesi ini: ✔ Google Form telah dibuka (${arcadeState.surveyCount}x)`
+                    : 'Status pengisian pada sesi ini: Belum dibuka';
+            }
+
+            renderLobiMissions();
+            renderArenaBadges();
+            renderLeaderboard();
+        }
+
+        // 4. NAVIGATION TABS
+        function switchConsoleTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.console-tab-btn').forEach(btn => {
+                btn.className = 'console-tab-btn px-4 py-2 rounded-xl font-arcade text-xs font-bold tracking-wide flex items-center gap-2 shrink-0 text-slate-300 hover:text-white hover:bg-cosmic-800 transition-all';
+            });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.className = 'console-tab-btn px-4 py-2 rounded-xl font-arcade text-xs font-bold tracking-wide flex items-center gap-2 shrink-0 bg-neon-cyan text-cosmic-950 glow-cyan transition-all';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // SWITCH BETWEEN GAME A & GAME B
+        function switchArenaGameMode(mode) {
+            document.querySelectorAll('.arena-game-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`arena-mode-${mode}`).classList.remove('hidden');
+
+            document.querySelectorAll('.arena-mode-btn').forEach(btn => {
+                btn.className = 'arena-mode-btn px-4 py-2 rounded-xl font-arcade text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 transition-all';
+            });
+            const activeModeBtn = document.getElementById(`mode-btn-${mode}`);
+            activeModeBtn.className = 'arena-mode-btn px-4 py-2 rounded-xl font-arcade text-xs font-bold bg-neon-cyan text-cosmic-950 glow-cyan flex items-center gap-1.5 transition-all';
+
+            if (mode === 'match') {
+                clearInterval(timerInterval);
+                startCyberMatch(matchRound);
+            } else if (mode === 'quiz') {
+                clearInterval(matchTimerInterval);
+                launchArcadeQuiz('all');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // 5. LOBI MISSIONS RENDERER
+        function renderLobiMissions() {
+            const container = document.getElementById('lobi-missions-grid');
+            container.innerHTML = hadithModules.map(m => {
+                const isDone = arcadeState.completedMissions.includes(m.id);
+                return `
+                    <div onclick="openHadithInArkib('${m.id}')" class="cyber-card rounded-2xl p-4 cursor-pointer flex flex-col justify-between space-y-3 group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-neon-cyan/15 text-neon-cyan font-arcade text-xs font-bold">${m.hadithNum}</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isDone ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-400'}">
+                                    ${isDone ? '✔ SELESAI' : 'SAHIH'}
+                                </span>
+                            </div>
+                            <h3 class="font-display text-base font-bold text-white group-hover:text-neon-cyan transition-colors">${m.title}</h3>
+                            <p class="text-xs text-slate-400 mt-1">${m.theme}</p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                            <span class="text-neon-emerald font-semibold">Baca &amp; Sunnah.com</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-neon-cyan group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openHadithInArkib(hadithId) {
+            selectedArkibId = hadithId;
+            renderArkibList();
+            renderArkibDetail();
+            switchConsoleTab('arkib');
+        }
+
+        // 6. AKADEMI STATUS FILTER
+        function filterHadithStatus(status) {
+            document.querySelectorAll('.status-card').forEach(card => {
+                if (status === 'all' || card.dataset.status === status) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 7. ARKIB HADIS 40 RENDERER
+        function renderArkibList() {
+            const list = document.getElementById('arkib-selector-list');
+            list.innerHTML = hadithModules.map(m => {
+                const active = m.id === selectedArkibId;
+                const isDone = arcadeState.completedMissions.includes(m.id);
+                return `
+                    <button onclick="selectArkibHadith('${m.id}')" class="w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 ${active ? 'bg-neon-cyan/15 border-neon-cyan glow-cyan' : 'bg-cosmic-900/90 border-slate-800 hover:border-slate-600'}">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-arcade text-xs font-bold ${active ? 'text-neon-cyan' : 'text-slate-400'}">${m.hadithNum}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">${m.status}</span>
+                            </div>
+                            <p class="font-display font-bold text-sm sm:text-base text-white mt-1">${m.title}</p>
+                        </div>
+                        <span class="text-xs font-bold ${isDone ? 'text-neon-gold' : 'text-slate-500'}">${isDone ? '★' : '›'}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectArkibHadith(id) {
+            selectedArkibId = id;
+            renderArkibList();
+            renderArkibDetail();
+        }
+
+        function renderArkibDetail() {
+            const m = hadithModules.find(x => x.id === selectedArkibId) || hadithModules[0];
+            const panel = document.getElementById('arkib-detail-panel');
+            panel.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-neon-cyan/20 text-neon-cyan font-arcade text-xs font-bold">${m.hadithNum}</span>
+                                <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-arcade text-xs font-bold">STATUS: ${m.status.toUpperCase()}</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-extrabold text-white mt-2">${m.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Perawi: <strong class="text-slate-200">${m.narrator}</strong> • Sumber: <strong class="text-neon-emerald">${m.source}</strong></p>
+                        </div>
+                        <a href="${m.sunnahUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 hover:text-cosmic-950 border border-emerald-400/50 text-emerald-300 font-arcade text-xs font-bold flex items-center gap-2 transition-colors">
+                            <span>Semak di Sunnah.com</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Arabic Matan Box -->
+                    <div class="p-5 sm:p-7 rounded-2xl bg-cosmic-950 border border-neon-violet/40 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+                            <span class="font-arcade text-xs text-neon-violet font-bold">MATAN HADIS (BAHASA ARAB)</span>
+                            <button onclick="copyArabicMatan('${m.id}')" class="px-3 py-1.5 rounded-lg bg-cosmic-800 hover:bg-neon-cyan hover:text-cosmic-950 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span>Salin Matan</span>
+                            </button>
+                        </div>
+                        <div class="arabic-matan-frame">
+                            <p dir="rtl" lang="ar" class="arabic-text text-xl sm:text-[27px] text-white font-medium">${m.arabic}</p>
+                        </div>
+                    </div>
+
+                    <!-- Malay Translation -->
+                    <div class="space-y-2">
+                        <h4 class="font-arcade text-xs font-bold text-neon-cyan uppercase">TERJEMAHAN BAHASA MELAYU</h4>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed bg-cosmic-950/70 p-4 rounded-2xl border border-slate-800">"${m.translation}"</p>
+                    </div>
+
+                    <!-- 3 Key Lessons -->
+                    <div class="space-y-2.5">
+                        <h4 class="font-arcade text-xs font-bold text-neon-gold uppercase">INTIPATI PENGAJARAN UTAMA</h4>
+                        <ul class="space-y-2">
+                            ${m.lessons.map(l => `
+                                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                                    <span class="w-5 h-5 rounded-full bg-neon-gold/20 text-neon-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                                    <span>${l}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- University Campus Application -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-neon-cyan/10 border border-neon-cyan/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <span class="font-arcade text-xs font-bold text-neon-cyan uppercase">APLIKASI KEHIDUPAN MAHASISWA DI KAMPUS</span>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${m.campusApp}</p>
+                        </div>
+                        <button onclick="launchSingleHadithMission('${m.id}')" class="px-4 py-3 rounded-xl bg-neon-cyan hover:bg-teal-300 text-cosmic-950 font-arcade text-xs font-extrabold shrink-0 transition-colors">
+                            Mula Misi Hadis Ini &rarr;
+                        </button>
+                    </div>
+                </div>
+            `;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function copyArabicMatan(id) {
+            const m = hadithModules.find(x => x.id === id);
+            if (!m) return;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = `${m.arabic}\n(${m.hadithNum} - ${m.source} | ${m.sunnahUrl})`;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showCyberToast('Matan hadis & pautan Sunnah.com berjaya disalin!');
+        }
+
+        // 8. ZEP QUIZ EMBED TOGGLE
+        function toggleZepEmbed() {
+            const container = document.getElementById('zep-embed-container');
+            const iframe = document.getElementById('zep-iframe');
+            if (container.classList.contains('hidden')) {
+                iframe.src = 'https://quiz.zep.us/en/play/QPxAe7';
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+                iframe.src = '';
+            }
+        }
+
+        // ==================== MINI-GAME A: CYBER MATCH ENGINE ====================
+        function startCyberMatch(roundNum = 1) {
+            matchRound = roundNum;
+            selectedArabicId = null;
+            matchedPairs = [];
+            clearInterval(matchTimerInterval);
+            matchTimeLeft = 45;
+
+            renderCyberMatchBoard();
+            matchTimerInterval = setInterval(() => {
+                matchTimeLeft--;
+                const timerEl = document.getElementById('match-timer-badge');
+                if (timerEl) timerEl.textContent = `${matchTimeLeft}s`;
+                if (matchTimeLeft <= 0) {
+                    clearInterval(matchTimerInterval);
+                    showCyberToast('Masa tamat! Cuba lagi pusingan padanan matan.');
+                    renderCyberMatchBoard(true);
+                }
+            }, 1000);
+        }
+
+        function renderCyberMatchBoard(isTimeout = false) {
+            const pairs = cyberMatchRounds[matchRound];
+            const shuffledMeanings = [...pairs].sort((a, b) => a.meaning.localeCompare(b.meaning));
+            const stage = document.getElementById('cyber-match-stage');
+
+            if (matchedPairs.length === pairs.length) {
+                clearInterval(matchTimerInterval);
+                arcadeState.xp += 120;
+                if (!arcadeState.unlockedBadges.includes('match')) {
+                    arcadeState.unlockedBadges.push('match');
+                }
+                saveState();
+                stage.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-neon-gold/20 border border-neon-gold flex items-center justify-center text-neon-gold glow-gold">
+                            <i data-lucide="puzzle" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-extrabold text-white">Padanan Sempurna Pusingan ${matchRound}!</h3>
+                        <p class="text-sm text-slate-300">Anda berjaya memadankan semua potongan matan Hadis 40 Imam Nawawi dengan situasi kampus! <strong class="text-neon-cyan">+120 XP</strong> &amp; Lencana <strong>Pakar Padanan Matan</strong> dibuka!</p>
+                        <div class="flex justify-center gap-3 pt-2">
+                            <button onclick="startCyberMatch(${matchRound === 1 ? 2 : 1})" class="px-5 py-2.5 rounded-xl bg-neon-cyan text-cosmic-950 font-arcade text-xs font-extrabold">MAIN PUSINGAN ${matchRound === 1 ? '2' : '1'}</button>
+                            <button onclick="switchArenaGameMode('quiz')" class="px-5 py-2.5 rounded-xl bg-cosmic-800 border border-neon-violet/50 text-white font-arcade text-xs font-bold">CUBA GAME B: MISI SITUASI</button>
+                        </div>
+                    </div>
+                `;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            stage.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <span class="font-arcade text-xs font-bold text-neon-cyan">PUSINGAN ${matchRound} // PADANAN: ${matchedPairs.length}/${pairs.length}</span>
+                        <span id="match-timer-badge" class="px-3 py-1 rounded-lg bg-neon-gold/20 border border-neon-gold/50 text-neon-gold font-arcade text-xs font-bold">${matchTimeLeft}s</span>
+                    </div>
+
+                    ${isTimeout ? `<div class="p-3 rounded-xl bg-rose-500/20 border border-rose-500/40 text-xs sm:text-sm text-rose-300 font-bold text-center">Masa telah tamat! Klik "Pusingan ${matchRound}" di atas untuk mencuba semula.</div>` : ''}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Column A: Arabic Matan -->
+                        <div class="space-y-2.5">
+                            <p class="font-arcade text-xs text-neon-violet font-bold uppercase">LAJUR A: POTONGAN MATAN HADIS 40</p>
+                            ${pairs.map(item => {
+                                const isMatched = matchedPairs.includes(item.id);
+                                const isSelected = selectedArabicId === item.id;
+                                return `
+                                    <button ${isMatched || isTimeout ? 'disabled' : ''} onclick="selectMatchArabic('${item.id}')" class="w-full p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between gap-2 ${isMatched ? 'bg-emerald-500/15 border-emerald-500/40 opacity-50 cursor-default' : isSelected ? 'bg-neon-cyan/20 border-neon-cyan glow-cyan' : 'bg-cosmic-900 border-slate-700 hover:border-neon-violet'}">
+                                        <p dir="rtl" lang="ar" class="arabic-text w-full text-xl sm:text-[24px] text-white font-medium">${item.arabic}</p>
+                                        <p class="text-[11px] font-mono text-neon-emerald text-left w-full border-t border-slate-800/80 pt-1.5">${item.ref}</p>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- Column B: Meaning & Campus Situation -->
+                        <div class="space-y-2.5">
+                            <p class="font-arcade text-xs text-neon-gold font-bold uppercase">LAJUR B: TERJEMAHAN &amp; SITUASI KAMPUS</p>
+                            ${shuffledMeanings.map(item => {
+                                const isMatched = matchedPairs.includes(item.id);
+                                return `
+                                    <button ${isMatched || isTimeout ? 'disabled' : ''} onclick="selectMatchMeaning('${item.id}')" class="w-full text-left p-4 rounded-2xl border transition-all ${isMatched ? 'bg-emerald-500/15 border-emerald-500/40 opacity-50 cursor-default' : 'bg-cosmic-900 border-slate-700 hover:border-neon-gold'}">
+                                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${item.meaning}</p>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMatchArabic(id) {
+            selectedArabicId = id;
+            renderCyberMatchBoard();
+        }
+
+        function selectMatchMeaning(meaningId) {
+            if (!selectedArabicId) {
+                showCyberToast('Sila klik 1 kad potongan matan Arab di Lajur A terlebih dahulu!');
+                return;
+            }
+            if (selectedArabicId === meaningId) {
+                matchedPairs.push(meaningId);
+                selectedArabicId = null;
+                showCyberToast('Padanan Tepat! +25 XP');
+                arcadeState.xp += 25;
+                saveState();
+                renderCyberMatchBoard();
+            } else {
+                selectedArabicId = null;
+                showCyberToast('Kurang tepat! Semak semula kata kunci Arab dan maksudnya.');
+                renderCyberMatchBoard();
+            }
+        }
+
+        // ==================== MINI-GAME B: SITUATION QUIZ ENGINE ====================
+        function renderMissionPills() {
+            const container = document.getElementById('arena-mission-pills');
+            const pills = [
+                { id: 'all', label: 'MISI KOMBO MEGA (7 SOALAN)' },
+                ...hadithModules.map(m => ({ id: m.id, label: `${m.hadithNum}: ${m.theme}` }))
+            ];
+            container.innerHTML = pills.map(p => {
+                const active = currentMissionId === p.id;
+                return `
+                    <button onclick="launchArcadeQuiz('${p.id}')" class="px-3.5 py-2 rounded-xl font-arcade text-xs font-bold border transition-all ${active ? 'bg-neon-violet text-white border-neon-violet glow-violet' : 'bg-cosmic-950 text-slate-300 border-slate-800 hover:border-neon-cyan'}">
+                        ${p.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleSpeedrunMode() {
+            speedrunEnabled = document.getElementById('speedrun-toggle').checked;
+            launchArcadeQuiz(currentMissionId);
+            showCyberToast(speedrunEnabled ? 'Mod Speedrun (20s) diaktifkan!' : 'Mod Santai tanpa had masa diaktifkan.');
+        }
+
+        function launchSingleHadithMission(hadithId) {
+            switchConsoleTab('arena');
+            switchArenaGameMode('quiz');
+            launchArcadeQuiz(hadithId);
+        }
+
+        function launchArcadeQuiz(missionId) {
+            currentMissionId = missionId;
+            currentQuestionIndex = 0;
+            quizScore = 0;
+            clearInterval(timerInterval);
+
+            currentQuizQueue = missionId === 'all'
+                ? [...quizBank]
+                : quizBank.filter(q => q.hadithId === missionId);
+
+            renderMissionPills();
+            renderCurrentQuizQuestion();
+        }
+
+        function renderCurrentQuizQuestion() {
+            clearInterval(timerInterval);
+            const screen = document.getElementById('arena-battle-screen');
+
+            if (currentQuestionIndex >= currentQuizQueue.length) {
+                const earnedXP = quizScore * (speedrunEnabled ? 120 : 80);
+                arcadeState.xp += earnedXP;
+                saveState();
+
+                screen.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-neon-cyan/20 border border-neon-cyan flex items-center justify-center text-neon-cyan glow-cyan">
+                            <i data-lucide="trophy" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-extrabold text-white">Misi Tamat! Skor: ${quizScore} / ${currentQuizQueue.length}</h3>
+                        <p class="text-sm text-slate-300">Anda berjaya mengumpul <strong class="text-neon-gold">+${earnedXP} XP</strong>! Lencana hadis yang dijawab dengan tepat telah dibuka di bawah.</p>
+                        <div class="flex flex-wrap justify-center gap-3 pt-2">
+                            <button onclick="launchArcadeQuiz('${currentMissionId}')" class="px-5 py-2.5 rounded-xl bg-neon-cyan text-cosmic-950 font-arcade text-xs font-extrabold">MAIN SEMULA</button>
+                            <button onclick="switchArenaGameMode('match')" class="px-5 py-2.5 rounded-xl bg-cosmic-800 border border-neon-gold/50 text-neon-gold font-arcade text-xs font-bold">CUBA GAME A: PADANAN MATAN</button>
+                        </div>
+                    </div>
+                `;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            const q = currentQuizQueue[currentQuestionIndex];
+            timeLeft = 20;
+
+            screen.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                        <span class="px-3 py-1 rounded-lg bg-neon-violet/20 text-neon-violet font-arcade text-xs font-bold">${q.tag}</span>
+                        <div class="flex items-center gap-3">
+                            ${speedrunEnabled ? `<span id="quiz-timer-display" class="px-3 py-1 rounded-lg bg-neon-gold/20 text-neon-gold font-arcade text-xs font-bold">⏱ 20s</span>` : ''}
+                            <span class="font-arcade text-xs text-slate-400">SOALAN ${currentQuestionIndex + 1} / ${currentQuizQueue.length}</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-relaxed">${q.question}</h3>
+
+                    <div id="quiz-options-container" class="space-y-3">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="handleQuizAnswer(${idx})" class="quiz-opt-btn w-full text-left p-4 rounded-2xl bg-cosmic-900 hover:bg-cosmic-800 border border-slate-700 hover:border-neon-cyan text-xs sm:text-sm text-slate-200 transition-all flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-cosmic-950 border border-slate-700 text-neon-cyan font-arcade text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                                <span class="leading-relaxed">${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="quiz-feedback-box" class="hidden"></div>
+                </div>
+            `;
+
+            if (speedrunEnabled) {
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    const el = document.getElementById('quiz-timer-display');
+                    if (el) el.textContent = `⏱ ${timeLeft}s`;
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        handleQuizAnswer(-1);
+                    }
+                }, 1000);
+            }
+        }
+
+        function handleQuizAnswer(selectedIndex) {
+            clearInterval(timerInterval);
+            const q = currentQuizQueue[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correct;
+
+            document.querySelectorAll('.quiz-opt-btn').forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-xs sm:text-sm text-white flex items-start gap-3';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl bg-rose-500/20 border border-rose-400 text-xs sm:text-sm text-rose-200 flex items-start gap-3';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            if (isCorrect) {
+                quizScore++;
+                arcadeState.streak++;
+                if (!arcadeState.completedMissions.includes(q.hadithId)) {
+                    arcadeState.completedMissions.push(q.hadithId);
+                }
+                if (!arcadeState.unlockedBadges.includes(q.hadithId)) {
+                    arcadeState.unlockedBadges.push(q.hadithId);
+                }
+            } else {
+                arcadeState.streak = 0;
+            }
+            saveState();
+
+            const fb = document.getElementById('quiz-feedback-box');
+            fb.classList.remove('hidden');
+            fb.innerHTML = `
+                <div class="p-4 rounded-2xl border ${isCorrect ? 'bg-emerald-500/15 border-emerald-500/40' : 'bg-rose-500/15 border-rose-500/40'} space-y-3">
+                    <p class="font-arcade text-xs font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+                        ${isCorrect ? '✔ JAWAPAN TEPAT! LENCANA HADIS DIBUKA!' : selectedIndex === -1 ? '⏱ MASA TAMAT!' : '✖ KURANG TEPAT — SEMAK PENJELASAN DI BAWAH'}
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${q.explanation}</p>
+                    <div class="flex justify-end">
+                        <button onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-neon-cyan text-cosmic-950 font-arcade text-xs font-extrabold">
+                            ${currentQuestionIndex + 1 < currentQuizQueue.length ? 'SOALAN SETERUSNYA →' : 'LIHAT KEPUTUSAN MISI'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function nextQuizQuestion() {
+            currentQuestionIndex++;
+            renderCurrentQuizQuestion();
+        }
+
+        // 9. BADGES & PLAYER SCOREBOARD (NO DUMMY NAMES)
+        function renderArenaBadges() {
+            const allBadges = [
+                ...hadithModules.map(m => ({ id: m.id, name: m.badgeName, sub: m.hadithNum, icon: m.badgeIcon })),
+                { id: 'match', name: 'Pakar Padanan Matan', sub: 'Game A: Padanan', icon: 'puzzle' }
+            ];
+
+            const unlockedCount = allBadges.filter(b => arcadeState.unlockedBadges.includes(b.id)).length;
+            document.getElementById('arena-badge-counter').textContent = `${unlockedCount} / 8`;
+
+            const grid = document.getElementById('arena-badges-grid');
+            grid.innerHTML = allBadges.map(b => {
+                const unlocked = arcadeState.unlockedBadges.includes(b.id);
+                return `
+                    <div class="p-3.5 rounded-2xl border text-center space-y-2 transition-all ${unlocked ? 'bg-neon-gold/15 border-neon-gold glow-gold' : 'bg-cosmic-950 border-slate-800 opacity-50'}">
+                        <div class="w-10 h-10 mx-auto rounded-xl flex items-center justify-center ${unlocked ? 'bg-neon-gold text-cosmic-950' : 'bg-cosmic-900 text-slate-500'}">
+                            <i data-lucide="${b.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-display text-xs font-extrabold text-white leading-tight">${b.name}</p>
+                            <p class="text-[10px] font-mono ${unlocked ? 'text-neon-gold' : 'text-slate-500'} mt-0.5">${unlocked ? '✔ DIBUKA' : b.sub}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function savePlayerAlias() {
+            const input = document.getElementById('player-alias-input');
+            arcadeState.playerAlias = input.value.trim();
+            saveState();
+            showCyberToast('Nama/Fakulti pemain berjaya disimpan pada kad skor!');
+        }
+
+        function renderLeaderboard() {
+            const box = document.getElementById('arcade-leaderboard-list');
+            const displayName = arcadeState.playerAlias || 'Mahasiswa Anda (Sesi Semasa)';
+            const rank = getPlayerRank(arcadeState.xp);
+
+            box.innerHTML = `
+                <div class="p-5 rounded-2xl bg-cosmic-950 border border-neon-cyan/40 space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-neon-cyan/20 border border-neon-cyan text-neon-cyan flex items-center justify-center font-arcade font-black text-lg">
+                                #1
+                            </div>
+                            <div>
+                                <p class="font-display text-base sm:text-lg font-extrabold text-white">${displayName}</p>
+                                <span class="px-2.5 py-0.5 rounded bg-neon-gold/20 text-neon-gold font-arcade text-xs font-bold">${rank}</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-arcade text-xl font-black text-neon-cyan">${arcadeState.xp} XP</p>
+                            <p class="text-xs text-slate-400">Streak: ${arcadeState.streak}x</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800 text-xs">
+                        <div class="bg-cosmic-900 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <span class="text-slate-400">Misi Hadis Selesai:</span>
+                            <span class="font-arcade font-bold text-neon-emerald">${arcadeState.completedMissions.length} / 7</span>
+                        </div>
+                        <div class="bg-cosmic-900 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <span class="text-slate-400">Lencana Neon:</span>
+                            <span class="font-arcade font-bold text-neon-gold">${arcadeState.unlockedBadges.length} / 8</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 10. GOOGLE FORM SURVEY HANDLER
+        function claimSurveyReward() {
+            if (arcadeState.surveyCount === 0) {
+                arcadeState.xp += 50;
+            }
+            arcadeState.surveyCount++;
+            saveState();
+            showCyberToast('Google Form dibuka! Terima kasih atas maklum balas anda (+50 XP).');
+        }
+
+        function copyGoogleFormLink() {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = 'https://forms.gle/7TVH1bA5fcSMd9te7';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showCyberToast('Pautan Google Form berjaya disalin!');
+        }
+
+        // 11. RESET MODAL & TOAST
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+        function confirmResetDemo() {
+            const keepDayMode = arcadeState.dayMode;
+            arcadeState = {
+                xp: 0,
+                streak: 0,
+                completedMissions: [],
+                unlockedBadges: [],
+                playerAlias: '',
+                surveyCount: 0,
+                dayMode: keepDayMode
+            };
+            document.getElementById('player-alias-input').value = '';
+            saveState();
+            closeResetModal();
+            startCyberMatch(1);
+            showCyberToast('Semua skor & lencana telah diset semula untuk pengunjung baharu!');
+        }
+
+        function showCyberToast(msg) {
+            const toast = document.getElementById('cyber-toast');
+            document.getElementById('cyber-toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3400);
+        }
+
+        // INITIALIZE ON LOAD
+        window.onload = function () {
+            loadState();
+            renderLobiMissions();
+            renderArkibList();
+            renderArkibDetail();
+            renderMissionPills();
+            startCyberMatch(1);
+            if (window.lucide) lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
